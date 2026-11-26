@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToDoList · Personal planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Zm0 6v5m0 3h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7l-5-5L4 14l-1 7Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 3v18m3-10 2 2 4-5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h3m4 0h9"/><circle cx="14" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5.5A11 11 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 4M6 6.8A20 20 0 0 0 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  </defs></svg>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span>ToDoList</span></div>
+      <nav id="workspace-nav" class="workspace-nav hidden" aria-label="Workspace">
+        <button type="button" id="nav-personal" class="nav-btn"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Personal tasks</button>
+        <button type="button" id="nav-team" class="nav-btn"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg> Team tasks</button>
+      </nav>
+      <div class="header-account">
+        <button class="settings-trigger" id="open-settings" type="button" aria-haspopup="dialog" aria-label="Open settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span>
+          <span id="user-area" class="hidden"><span id="user-avatar" class="avatar" aria-hidden="true"></span><span id="user-email" class="sr-only"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="auth-section" class="auth-section">
+    <div class="auth-spread">
+      <div class="auth-art">
+        <p class="photo-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><time data-today></time></p>
+        <h2>Your daily <br>planner.</h2>
+      </div>
+      <section class="auth-panel" aria-label="Account access">
+        <div class="auth-inner">
+          <div class="auth-tabs segmented" role="tablist" aria-label="Account access">
+            <button type="button" id="tab-signin" role="tab" aria-selected="true" aria-controls="signin-form">Sign in</button>
+            <button type="button" id="tab-signup" role="tab" tabindex="-1" aria-selected="false" aria-controls="signup-form">Create account</button>
+          </div>
+          <form id="signin-form" class="auth-form" role="tabpanel" aria-labelledby="tab-signin" novalidate>
+            <h1>Welcome back.</h1>
+            <div class="field"><label for="signin-email">Email</label><input id="signin-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="field">
+              <div class="label-line"><label for="signin-password">Password</label><button type="button" class="text-button" id="forgot">Forgot password?</button></div>
+              <input id="signin-password" type="password" autocomplete="current-password" required>
+            </div>
+            <p id="signin-error" class="form-error" role="alert"></p>
+            <button type="submit" class="btn btn-primary auth-submit">Sign in <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+          <form id="signup-form" class="auth-form hidden" role="tabpanel" aria-labelledby="tab-signup" novalidate>
+            <h1>Create an account.</h1>
+            <div class="field"><label for="signup-username">Username</label><input id="signup-username" type="text" autocomplete="username" maxlength="40" required></div>
+            <div class="field"><label for="signup-email">Email</label><input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="field"><label for="signup-password">Password</label><input id="signup-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required></div>
+            <div class="field"><label for="signup-confirm">Confirm password</label><input id="signup-confirm" type="password" autocomplete="new-password" required></div>
+            <p id="signup-error" class="form-error" role="alert"></p>
+            <button type="submit" class="btn btn-primary auth-submit">Create account <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+          <p class="local-note"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg> Accounts and tasks are saved in this browser.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="app-content" class="workspace hidden">
+    <section id="personal-view" aria-labelledby="welcome-heading">
+      <header class="view-header">
+        <div><time class="dateline" data-today></time><h1 id="welcome-heading" tabindex="-1">Personal planner</h1></div>
+        <button type="button" class="btn btn-primary" id="focus-task-btn" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> New task</button>
+      </header>
+      <div id="team-reminders" aria-label="Pending team tasks"></div>
+      <div class="planner-layout">
+        <aside class="schedule panel" aria-label="Planner calendar">
+          <div class="calendar-art">
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Schedule</h2>
+            <div class="date-stamp"><strong id="stamp-day"></strong><span id="stamp-caption"></span></div>
+          </div>
+          <div class="calendar-body">
+            <div class="calendar-title"><h3 id="week-heading"></h3>
+              <div class="week-arrows"><button type="button" id="previous-week" class="icon-button" aria-label="Previous week" title="Previous week"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button><button type="button" id="next-week" class="icon-button" aria-label="Next week" title="Next week"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+            </div>
+            <div id="week-strip" class="week-strip" role="group" aria-label="Day and matching task count"></div>
+            <div class="calendar-tools">
+              <div class="date-shortcuts segmented" role="group" aria-label="Quick date selection">
+                <button type="button" data-plan-date="today">Today</button><button type="button" data-plan-date="tomorrow">Tomorrow</button><button type="button" data-plan-date="all">All dates</button>
+              </div>
+              <button type="button" id="choose-date" class="icon-button" aria-expanded="false" aria-controls="date-entry" aria-label="Choose a date" title="Choose a date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="calendar-button-label">Calendar</span></button>
+            </div>
+            <label id="date-entry" class="field" hidden>Choose date<input id="plan-date" type="date"></label>
+            <div class="completion">
+              <div class="label-line"><h3>Completion</h3><span id="hero-percent"></span></div>
+              <progress id="day-progress" max="100" value="0" aria-label="Completion for selected dates"></progress>
+              <p id="planner-summary" class="muted"></p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="tasks-panel panel" aria-labelledby="planner-title">
+          <header class="list-heading">
+            <div><h2 id="planner-title">Task list</h2><p id="task-results" class="muted" role="status"></p></div>
+            <div class="display-mode segmented" role="group" aria-label="Task layout">
+              <button type="button" data-layout="list" aria-label="List layout" title="List layout"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+              <button type="button" data-layout="cards" aria-label="Card layout" title="Card layout"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+            </div>
+          </header>
+          <div class="stats" id="personal-stats" role="group" aria-label="Filter by task status">
+            <button type="button" class="stat-card" data-filter="all">All <span class="stat-value">0</span></button>
+            <button type="button" class="stat-card" data-filter="pending">Pending <span class="stat-value">0</span></button>
+            <button type="button" class="stat-card" data-filter="overdue">Overdue <span class="stat-value">0</span></button>
+            <button type="button" class="stat-card" data-filter="completed">Done <span class="stat-value">0</span></button>
+          </div>
+          <div class="task-tools">
+            <label class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="task-search" type="search" placeholder="Search tasks" aria-label="Search personal tasks"><kbd aria-hidden="true">/</kbd></label>
+            <details class="list-options" id="list-options">
+              <summary><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Filters<span id="filter-indicator" hidden aria-label="Category filter active"></span></summary>
+              <div class="options-panel">
+                <label class="field">Category<select id="category-filter"></select></label>
+                <label class="field">Sort by<select id="task-sort"><option value="deadline">Deadline</option><option value="newest">Newest first</option><option value="progress">Progress</option></select></label>
+              </div>
+            </details>
+          </div>
+          <ul id="task-list" class="task-list" tabindex="-1" aria-label="Personal tasks"></ul>
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+            <h3 id="empty-heading">No tasks yet</h3><p class="muted" id="empty-message"></p>
+            <div class="empty-actions"><button type="button" class="btn btn-secondary" id="empty-new-task"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add a task</button><button type="button" class="text-button" id="clear-filters">Show all tasks</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="team-view" class="hidden" aria-labelledby="detail-team-name">
+      <header class="view-header">
+        <div>
+          <time id="team-date" class="dateline" data-today></time>
+          <button type="button" class="text-button back-link" id="back-to-teams" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> All teams</button>
+          <h1 id="detail-team-name">Team tasks</h1><p class="view-description" id="detail-team-desc"></p>
+        </div>
+        <div class="team-actions"><button type="button" class="btn btn-primary" id="add-shared-task"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add task</button><button type="button" class="btn btn-secondary" id="create-group"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg> Create group</button></div>
+      </header>
+      <div id="team-list-view" class="team-layout">
+        <section class="panel team-agenda">
+          <header class="list-heading"><div><h2>Shared agenda</h2><p class="muted" id="agenda-count" role="status"></p></div><label class="toggle"><input type="checkbox" id="team-pending" checked> Pending only</label></header>
+          <div id="shared-agenda"></div>
+        </section>
+        <aside class="team-side">
+          <section class="panel"><h2>My groups</h2><div id="teams-container"></div><p id="teams-empty" class="muted empty-copy">Create a group or accept an invitation to start sharing tasks.</p></section>
+          <details class="panel invite-panel" id="invitations"><summary><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg> Invitations <span id="invite-count" class="count"></span></summary>
+            <div id="invite-list"></div><p id="invite-empty" class="muted empty-copy">No pending invitations.</p>
+          </details>
+        </aside>
+      </div>
+      <div id="team-detail-view" class="team-layout hidden">
+        <section class="panel">
+          <header class="list-heading"><h2>Group tasks</h2><select id="team-category-filter" aria-label="Filter team tasks by category"></select></header>
+          <div id="team-task-list" class="team-task-list"></div>
+          <div id="team-task-empty" class="empty-state"><div class="empty-mark"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg></div><h3></h3><p class="muted"></p></div>
+        </section>
+        <aside class="panel members-panel">
+          <h2>Members</h2><p id="detail-team-meta" class="muted"></p><ul id="member-list" class="member-list"></ul>
+          <details id="invite-subsection"><summary><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Invite a member</summary>
+            <form id="invite-form" class="stack-form" novalidate>
+              <label class="field">Member email<input id="invite-email" type="email" placeholder="teammate@example.com" required></label>
+              <p class="help-text">Choose someone with an account in this browser.</p><p id="invite-error" class="form-error" role="alert"></p>
+              <button type="submit" class="btn btn-primary">Send invitation</button>
+            </form>
+          </details>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <header class="dialog-head"><h2 id="settings-heading">Settings</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <button type="button" class="theme-setting" id="theme-toggle" role="switch" aria-checked="true"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Dark mode <span class="switch-track" aria-hidden="true"></span></button>
+    <section id="account-settings">
+      <div class="profile"><h3 id="profile-name"></h3><p class="muted" id="profile-email"></p></div>
+      <details id="password-settings"><summary>Change password</summary>
+        <form id="reset-password" class="stack-form">
+          <div class="field"><label for="old-password">Current password</label><input type="password" id="old-password" autocomplete="current-password" required></div>
+          <div class="field"><label for="new-password">New password</label><input type="password" id="new-password" autocomplete="new-password" minlength="6" required></div>
+          <button class="btn btn-primary">Save password</button><p id="reset-status" role="status"></p>
+        </form>
+      </details>
+      <button type="button" class="btn btn-secondary logout" id="logout-btn">Log out</button>
+    </section>
+  </dialog>
+
+  <dialog id="recover" aria-labelledby="recover-heading">
+    <header class="dialog-head"><h2 id="recover-heading">Recover your account</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <form id="recover-form" class="stack-form"><div class="field"><label for="recover-email">Email</label><input id="recover-email" type="email" autocomplete="email" required></div>
+      <button class="btn btn-primary">Continue <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </form>
+    <form id="recover-passwords" class="stack-form hidden">
+      <p id="recover-account" class="muted"></p>
+      <div class="field"><label for="recover-new">New password</label><input type="password" id="recover-new" autocomplete="new-password" minlength="6" required></div>
+      <div class="field"><label for="recover-confirm">Confirm new password</label><input type="password" id="recover-confirm" autocomplete="new-password" minlength="6" required></div>
+      <button class="btn btn-primary">Reset password</button>
+    </form>
+    <p role="status" class="form-error" id="recover-status"></p>
+  </dialog>
+
+  <dialog class="composer" id="task-editor" aria-labelledby="composer-title">
+    <header class="dialog-head"><h2 id="composer-title">Create a task</h2><button type="button" id="close-editor" class="icon-button" aria-label="Close task editor" title="Close task editor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <p id="composer-description" class="muted"></p>
+      <form id="task-form" class="task-form" novalidate>
+        <div class="field field-title">
+          <label for="title">Task title <span class="req">*</span></label>
+          <input id="title" name="title" type="text" maxlength="120" placeholder="What needs to be done?" required>
+        </div>
+        <div class="field field-category">
+          <label for="task-category">Category</label>
+          <select id="task-category" name="category" aria-label="Task category"></select>
+        </div>
+        <div class="field field-deadline">
+          <label for="deadline" id="deadline-label">Deadline <span class="req">*</span></label>
+          <div class="date-wrap">
+            <input id="deadline" name="deadline" type="date" required>
+          </div>
+        </div>
+        <div id="deadline-reality-check" class="reality-check-banner hidden" role="region" aria-live="polite"></div>
+        <div class="field field-notes">
+          <label for="notes">Notes <span class="muted">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Add details, links, or reminders"></textarea>
+        </div>
+        <details class="task-options" id="task-options">
+          <summary>Progress &amp; repeat</summary>
+          <div class="task-options-fields">
+            <div class="field field-progress">
+              <label for="progress">Progress: <output id="progress-output" for="progress">0%</output></label>
+              <input id="progress" name="progress" type="range" min="0" max="100" value="0" step="5">
+            </div>
+            <div class="field field-repeat">
+              <label for="repeat">Repeat</label>
+              <select id="repeat" name="repeat">
+                <option value="none">Does not repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly on selected days</option>
+              </select>
+              <p class="help-text" id="repeat-help">Make it a daily or weekly routine.</p>
+            </div>
+            <fieldset id="repeat-days" class="field-repeat hidden">
+              <legend>Repeat on</legend>
+              <div class="weekday-options">
+                <label><input type="checkbox" name="repeat-day" value="1"> Mon</label>
+                <label><input type="checkbox" name="repeat-day" value="2"> Tue</label>
+                <label><input type="checkbox" name="repeat-day" value="3"> Wed</label>
+                <label><input type="checkbox" name="repeat-day" value="4"> Thu</label>
+                <label><input type="checkbox" name="repeat-day" value="5"> Fri</label>
+                <label><input type="checkbox" name="repeat-day" value="6"> Sat</label>
+                <label><input type="checkbox" name="repeat-day" value="0"> Sun</label>
+              </div>
+            </fieldset>
+            <div id="repeat-until-field" class="field field-repeat hidden">
+              <label for="repeat-until">Repeat until <span class="muted">(optional)</span></label>
+              <input id="repeat-until" type="date">
+              <p class="help-text">Leave blank to keep the routine going. Each session has its own progress.</p>
+            </div>
+          </div>
+        </details>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Add task</button>
+          <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn">Cancel edit</button>
+        </div>
+      </form>
+  </dialog>
+
+  <dialog id="group-dialog" aria-labelledby="group-title">
+    <header class="dialog-head"><h2 id="group-title">Create group</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <p class="muted" id="group-hint"></p>
+    <form id="team-create-form" class="stack-form" novalidate>
+      <label class="field">Group name<input id="team-name" type="text" maxlength="60" placeholder="e.g. Design team" required></label>
+      <label class="field"><span>Description <span class="optional">(optional)</span></span><textarea id="team-desc" rows="3" maxlength="200"></textarea></label>
+      <p id="team-create-error" class="form-error" role="alert"></p><button type="submit" class="btn btn-primary">Create group</button>
+    </form>
+  </dialog>
+
+  <dialog id="shared-dialog" aria-labelledby="shared-title">
+    <header class="dialog-head"><h2 id="shared-title">New team task</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <form id="team-task-form" class="stack-form" novalidate>
+      <label class="field">Group<select id="destination-team" required></select></label>
+      <label class="field">Task title<input id="team-task-title" type="text" maxlength="120" placeholder="What needs to be done?" required></label>
+      <div class="field-pair"><label class="field">Category<select id="team-task-category"></select></label><label class="field">Deadline<input id="team-task-deadline" type="date" required></label></div>
+      <label class="field"><span>Notes <span class="optional">(optional)</span></span><textarea id="team-task-notes" rows="3" maxlength="300"></textarea></label>
+      <p id="team-task-error" class="form-error" role="alert"></p><button type="submit" class="btn btn-primary">Add task</button>
+    </form>
+  </dialog>
+
+  <template id="task-template">
+    <li class="task-card">
+      <div class="task-line">
+        <button type="button" class="action-achieve" aria-label="Mark complete"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+        <div class="task-heading"><h3 class="task-title"></h3><div class="badges"><span class="badge deadline-badge"></span></div></div>
+        <button type="button" class="icon-button action-edit" aria-label="Edit task"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
+      </div>
+      <details class="task-details">
+        <summary><span>Details</span><span class="detail-percent"></span></summary>
+        <div class="task-content">
+          <p class="task-notes"></p><p class="deadline-text muted"></p>
+          <div class="progress-row"><div class="label-line"><span>Progress</span><span class="progress-value"></span></div>
+            <input class="progress-slider" type="range" min="0" max="100" step="5" aria-label="Task progress">
+          </div>
+          <button type="button" class="text-button danger action-delete"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Delete task</button>
+        </div>
+      </details>
+    </li>
+  </template>
+
+  <div id="toast-region" class="toast-region" aria-label="Notifications"></div>
+  <script src="intelligence.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
