@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ToDoList · Personal Planner & Collaborative Workspace
 
 A modern, local-first personal planning and team task management application with a built-in **Task Intelligence Engine** powered by historical task benchmarking and live behavioral learning.
@@ -127,3 +128,6 @@ Then navigate to `http://localhost:8000` in your browser.
 ## 📄 License
 
 This project is licensed under the MIT License. Fonts (`DM Sans` and `Instrument Serif`) are distributed under the SIL Open Font License (OFL).
+=======
+# To-Do-List
+>>>>>>> f6fbed56fa4649bb62d4b353900b42485e48ff7f
